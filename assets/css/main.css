@@ -1426,8 +1426,12 @@ section.container { margin-bottom: 1.5rem; }
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
   }
   .category-filters::-webkit-scrollbar { display: none; }
+  /* The filter row sits in its own section: no divider or padding around it */
+  section.container:has(> .category-filters) { padding-top: 0; padding-bottom: 0; border-top: 0; }
+  section.container:has(> .category-filters) + section.container { border-top: 0; padding-top: .25rem; }
   .filter-btn { min-height: 40px; scroll-snap-align: start; }
 
   /* Timeline reads as a single column */
@@ -1476,10 +1480,24 @@ section.container { margin-bottom: 1.5rem; }
   }
   .ai-chat-toggle .toggle-icon { font-size: 1.375rem; }
   body:has(.ai-chat-widget.active) .ai-chat-toggle { display: none; }
+  /* Scrim behind the sheet so it reads as a layer above the page */
+  body:has(.ai-chat-widget.active)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 26, .32);
+    z-index: 90;
+  }
+
+  /* Cards that stay cards: spacing comes from the grid, not stacked margins */
+  .card { margin: 1rem 0; }
+  .contact-grid { gap: 1rem; }
+  .contact-grid .card { margin: 0; }
+  .social-grid { gap: .75rem; }
 }
 
 @media (max-width: 480px) {
-  .category-filters { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .category-filters { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
 }
 
 /* Touch screens: no sticky hover lifts, buttons sized for fingers */
