@@ -573,25 +573,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Animate elements on scroll
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-            }
-        });
-    }, observerOptions);
-
-    // Observe all cards and sections
-    const animateElements = document.querySelectorAll('.card, .project-card, .post');
-    animateElements.forEach(el => {
-        observer.observe(el);
-    });
+    // 卡片的捲動淡入統一由下方 revealObserver 處理（這裡的 .animate-in 只給分類篩選用）。
 
     // Project filter functionality
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -649,22 +631,24 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Add intersection observer for animations
-    const animationObserver = new IntersectionObserver(function(entries) {
+    // Observe cards and sections for animation.
+    // 很長的區塊在手機上一屏只露出一小段：只要露出就顯示，不要等到 10%（否則首頁第一屏會是空白）。
+    const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
                 entry.target.style.transform = 'translateY(0)';
+                revealObserver.unobserve(entry.target);
             }
         });
-    }, observerOptions);
-
-    // Observe cards and sections for animation
+    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.card, .project-card, .achievement-card').forEach(el => {
+        if (reduceMotion) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        animationObserver.observe(el);
+        el.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        revealObserver.observe(el);
     });
 });
 
@@ -753,10 +737,6 @@ style.textContent = `
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
 
-    .filter-btn.active {
-        background: #64b5f6;
-        color: #000;
-    }
 `;
 document.head.appendChild(style);
 
