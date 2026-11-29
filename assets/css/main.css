@@ -1359,6 +1359,157 @@ section.container { margin-bottom: 1.5rem; }
 }
 
 /* =========================================================================
+   Mobile refinements (2026-11)
+   Same look as desktop, rethought for one thumb and a narrow column:
+   section wrappers go flat so inner cards get the full width, decorative
+   blocks shrink, Ask AI becomes a bottom sheet, touch targets reach 44px.
+   ========================================================================= */
+@media (max-width: 768px) {
+  body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+  /* Header controls: comfortable thumb targets */
+  .nav-toggle { width: 44px; height: 44px; }
+  .lang-toggle { min-height: 44px; }
+  .site-nav[data-open="true"] { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+
+  .page-header { padding: 1.75rem 0 1.25rem; margin-bottom: .5rem; }
+  .page-header h1 { font-size: 2rem; }
+
+  /* Section wrappers lose their card chrome on phones: one surface level, full-width text */
+  section.container > .card:not(.blog-post):not(.featured-post) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    transform: none;
+  }
+  section.container { margin-bottom: 0; padding-top: 2rem; padding-bottom: 2rem; }
+  section.container + section.container { border-top: 1px solid var(--border); }
+  section.container > .card h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+  /* Inner cards keep their surface, with tighter padding */
+  .feature-card, .interest-card, .interest-item, .achievement-card { padding: 1.25rem; }
+  .grid { gap: .875rem; }
+
+  /* Hero: fill the first screen with intent, not empty space */
+  .hero { padding: 2.75rem 0 2rem; }
+  .hero h1 { font-size: clamp(2.25rem, 10vw, 2.75rem); line-height: 1.12; }
+  .hero p { font-size: 1.0625rem; margin-bottom: 1.5rem; }
+
+  /* About: portrait becomes a compact avatar instead of a full screen */
+  .profile-image {
+    width: 132px;
+    max-width: 132px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: var(--radius-lg);
+  }
+  .about-image { text-align: left; }
+  .about-image .profile-image { margin: 0; }
+
+  /* Projects: decorative header strip instead of a 160px block */
+  .project-image { height: auto; min-height: 76px; padding: 1rem 1.25rem; font-size: 1rem; }
+  .project-image i { font-size: 1.5rem; }
+  .project-content { padding: 1.25rem; }
+  .projects-grid { gap: 1rem; }
+  .project-links .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Filters: one swipeable row, edge to edge */
+  .category-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 1rem -20px 1.25rem;
+    padding: 0 20px .25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+  }
+  .category-filters::-webkit-scrollbar { display: none; }
+  /* The filter row sits in its own section: no divider or padding around it */
+  section.container:has(> .category-filters) { padding-top: 0; padding-bottom: 0; border-top: 0; }
+  section.container:has(> .category-filters) + section.container { border-top: 0; padding-top: .25rem; }
+  .filter-btn { min-height: 40px; scroll-snap-align: start; }
+
+  /* Timeline reads as a single column */
+  .timeline-item { padding-bottom: 1.5rem; }
+
+  /* Ask AI: a bottom sheet that owns the screen while open */
+  .ai-chat-widget {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(86dvh, 720px);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .chat-header { padding: .75rem 1rem .75rem 1.25rem; }
+  .chat-close { width: 44px; height: 44px; }
+  .chat-messages { padding: 1rem; }
+  .message-content { max-width: 92%; }
+  .chat-input-area { padding: .75rem 1rem 1rem; }
+  .quick-questions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -1rem .75rem;
+    padding: 0 1rem;
+    scrollbar-width: none;
+  }
+  .quick-questions::-webkit-scrollbar { display: none; }
+  .quick-btn { flex-shrink: 0; min-height: 36px; padding: .375rem .875rem; }
+  /* 16px keeps iOS Safari from zooming the page when the field gains focus */
+  .input-group input { font-size: 16px; min-height: 44px; }
+  .input-group button { min-height: 44px; padding: 0 1.125rem; }
+
+  .ai-chat-toggle {
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ai-chat-toggle .toggle-icon { font-size: 1.375rem; }
+  body:has(.ai-chat-widget.active) .ai-chat-toggle { display: none; }
+  /* Scrim behind the sheet so it reads as a layer above the page */
+  body:has(.ai-chat-widget.active)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 26, .32);
+    z-index: 90;
+  }
+
+  /* Cards that stay cards: spacing comes from the grid, not stacked margins */
+  .card { margin: 1rem 0; }
+  .contact-grid { gap: 1rem; }
+  .contact-grid .card { margin: 0; }
+  .social-grid { gap: .75rem; }
+}
+
+@media (max-width: 480px) {
+  .category-filters { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-inline: 16px; }
+}
+
+/* Touch screens: no sticky hover lifts, buttons sized for fingers */
+@media (hover: none) {
+  .card:hover, .project-card:hover, .project-preview:hover, .feature-card:hover,
+  .interest-card:hover, .achievement-card:hover, .blog-post:hover { transform: none; }
+}
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+}
+
+/* =========================================================================
    Accessibility
    ========================================================================= */
 @media (prefers-reduced-motion: reduce) {
