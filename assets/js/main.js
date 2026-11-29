@@ -563,17 +563,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const projectCards = document.querySelectorAll('.project-card');
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-            const filter = this.getAttribute('data-filter');
+            // 按鈕用 data-category；卡片可屬於多個分類（以空白分隔）。
+            const filter = this.getAttribute('data-category') || this.getAttribute('data-filter') || 'all';
             filterButtons.forEach(btn => btn.classList.remove('active'));
             this.classList.add('active');
             projectCards.forEach(card => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+                if (filter === 'all' || categories.includes(filter)) {
                     card.style.display = 'block';
                     card.classList.add('animate-in');
                 } else {
                     card.style.display = 'none';
                     card.classList.remove('animate-in');
                 }
+            });
+            // 整個區塊都沒有符合的卡片時，連標題一起隱藏（例如 Side Projects）。
+            document.querySelectorAll('.projects-grid').forEach(grid => {
+                const section = grid.closest('section');
+                const visible = [...grid.querySelectorAll('.project-card')].some(card => card.style.display !== 'none');
+                if (section) section.style.display = visible ? '' : 'none';
             });
         });
     });
