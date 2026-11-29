@@ -66,16 +66,45 @@
         }
     };
 
+    // Ask AI 由開源 LLM 回答（Cloudflare Workers AI，見 _ask_ai/）。連不上、逾時或被限流時，改用下面的內建答案。
+    const ASK_AI_ENDPOINT = 'https://ask-poyen.pwa-deploy.workers.dev/';
+    const history = [];
+    let busy = false;
+
+    async function answer(shown, fallbackMatcher) {
+        if (busy) return;
+        busy = true;
+        addMessage(shown, 'user');
+        history.push({ role: 'user', content: shown });
+        const typing = addMessage(currentLang() === 'zh' ? '思考中…' : 'Thinking…', 'ai', true);
+        let reply = '';
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
+            const response = await fetch(ASK_AI_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: history.slice(-12), lang: currentLang() }),
+                signal: controller.signal,
+            });
+            clearTimeout(timer);
+            if (response.ok) reply = String((await response.json()).reply || '').trim();
+        } catch (error) {
+            console.warn('Ask AI unavailable, using built-in answers', error);
+        }
+        if (!reply) reply = getResponse(fallbackMatcher);
+        typing.remove();
+        addMessage(reply, 'ai');
+        history.push({ role: 'assistant', content: reply });
+        busy = false;
+    }
+
     window.sendMessage = function() {
         const input = document.getElementById('chat-input');
         const message = input.value.trim();
-        if (message) {
-            addMessage(message, 'user');
+        if (message && !busy) {
             input.value = '';
-            setTimeout(() => {
-                const response = getResponse(message);
-                addMessage(response, 'ai');
-            }, 500);
+            answer(message, message);
         }
     };
 
@@ -101,11 +130,7 @@
 
     window.askQuestion = function(keyOrText) {
         const { shown, matcher } = resolveQuestion(keyOrText);
-        addMessage(shown, 'user');
-        setTimeout(() => {
-            const response = getResponse(matcher);
-            addMessage(response, 'ai');
-        }, 500);
+        answer(shown, matcher);
     };
 
     window.handleKeyPress = function(event) {
@@ -114,23 +139,35 @@
         }
     };
 
-    function addMessage(text, sender) {
+    /// 模型與訪客的文字一律以純文字顯示（textContent），不會被當成 HTML 執行；網址轉成連結。
+    function addMessage(text, sender, pending = false) {
         const messagesContainer = document.getElementById('chat-messages');
-        if (!messagesContainer) return;
+        if (!messagesContainer) return null;
 
         const messageDiv = document.createElement('div');
-        messageDiv.className = `chat-message ${sender}-message`;
-
-        const icon = sender === 'ai' ? '🤖' : '👤';
-        messageDiv.innerHTML = `
-            <div class="message-content">
-                <span class="message-icon">${icon}</span>
-                <div class="message-text">${text}</div>
-            </div>
-        `;
-
+        messageDiv.className = `chat-message ${sender}-message${pending ? ' pending' : ''}`;
+        const content = document.createElement('div');
+        content.className = 'message-content';
+        const icon = document.createElement('span');
+        icon.className = 'message-icon';
+        icon.textContent = sender === 'ai' ? '🤖' : '👤';
+        const body = document.createElement('div');
+        body.className = 'message-text';
+        body.style.whiteSpace = 'pre-line';
+        String(text).split(/(https?:\/\/[^\s)]+)/g).forEach((part, index) => {
+            if (index % 2) {
+                const link = document.createElement('a');
+                link.href = part; link.textContent = part; link.target = '_blank'; link.rel = 'noopener';
+                body.append(link);
+            } else {
+                body.append(part);
+            }
+        });
+        content.append(icon, body);
+        messageDiv.append(content);
         messagesContainer.appendChild(messageDiv);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        return messageDiv;
     }
 
     function currentLang() {
