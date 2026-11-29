@@ -194,14 +194,14 @@
         // Contact
         if (lowerMessage.includes('contact') || lowerMessage.includes('email')) {
             return pickResponse([
-                "You can reach me at sam9960628@gmail.com. I'm on LinkedIn (po-yen-chen-311bb114a) and GitHub (Poyen-Chen). Based in Hsinchu, Taiwan and open to opportunities worldwide.",
+                "You can reach me at sam9960628@gmail.com. I'm on LinkedIn (po-yen-chen-311bb114a) and GitHub (Poyen-Chen). Based in Taipei, Taiwan and open to opportunities worldwide.",
                 "My email is sam9960628@gmail.com. I'm always open to discussing opportunities, collaborations, or interesting conversations about AI and technology. You can also find me on LinkedIn and GitHub.",
-                "Feel free to contact me at sam9960628@gmail.com. I'm currently based in Hsinchu, Taiwan and open to remote work and relocation opportunities.",
+                "Feel free to contact me at sam9960628@gmail.com. I'm currently based in Taipei, Taiwan and open to remote work and relocation opportunities.",
                 "You can reach me via email at sam9960628@gmail.com. I'm active on LinkedIn and GitHub, and I'm always interested in new opportunities, research collaborations, and interesting projects."
             ], [
-                "歡迎透過 sam9960628@gmail.com 聯絡我,也可以在 LinkedIn(po-yen-chen-311bb114a)與 GitHub(Poyen-Chen)找到我。目前在台灣新竹,歡迎世界各地的機會。",
+                "歡迎透過 sam9960628@gmail.com 聯絡我,也可以在 LinkedIn(po-yen-chen-311bb114a)與 GitHub(Poyen-Chen)找到我。目前在台灣台北,歡迎世界各地的機會。",
                 "我的 Email 是 sam9960628@gmail.com,很樂意討論合作或聊 AI 與技術。也可以在 LinkedIn 或 GitHub 找到我。",
-                "歡迎聯絡 sam9960628@gmail.com。目前位於台灣新竹,可遠端、可搬遷。",
+                "歡迎聯絡 sam9960628@gmail.com。目前位於台灣台北,可遠端、可搬遷。",
                 "Email 是 sam9960628@gmail.com,LinkedIn 與 GitHub 都有在使用,持續關注新機會與研究合作。"
             ]);
         }
@@ -312,17 +312,15 @@
         }
 
         // Location
-        if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('germany') || lowerMessage.includes('aachen')) {
+        if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('based') || lowerMessage.includes('taipei') || lowerMessage.includes('germany') || lowerMessage.includes('aachen')) {
             return pickResponse([
-                "I'm currently based in Aachen, Germany, where I completed my master's degree at RWTH Aachen University. I'm open to remote work and relocation opportunities worldwide.",
-                "I'm located in Aachen, Germany, having just completed my master's at RWTH Aachen University. I'm flexible with remote work and willing to relocate for great opportunities.",
-                "Based in Aachen, Germany, where I studied at RWTH Aachen University. I'm open to both remote positions and opportunities that require relocation, and I'm actively involved in the local Taiwanese community.",
-                "I'm in Aachen, Germany, having finished my master's at RWTH Aachen University. I'm interested in opportunities worldwide, both remote and on-site, and I contribute to the local Taiwanese Student Association."
+                "I'm based in Taipei, Taiwan, working as an AI Research Engineer at ITRI. I completed my master's at RWTH Aachen University in Germany and I'm open to remote collaboration.",
+                "I live in Taipei, Taiwan. I studied Simulation Sciences at RWTH Aachen University in Germany before joining ITRI, and I'm happy to collaborate remotely.",
+                "Taipei, Taiwan is home base. After my master's at RWTH Aachen, I returned to Taiwan to work on scientific machine learning and LLM systems at ITRI."
             ], [
-                "目前位於德國阿亨,在 RWTH Aachen 大學完成碩士學業。歡迎遠端工作與世界各地的機會。",
-                "人在德國阿亨,剛從 RWTH Aachen 畢業,對遠端與搬遷都彈性,也在尋找合適的機會。",
-                "位於德國阿亨,RWTH Aachen 校友,歡迎遠端或需要搬遷的職缺,同時也積極參與當地的台灣社群。",
-                "在德國阿亨,RWTH Aachen 大學畢業,尋找世界各地的機會(遠端或現場都可),也參與阿亨台灣同學會的事務。"
+                "目前住在台灣台北,在工研院擔任 AI 研發工程師。碩士在德國 RWTH Aachen 大學完成,也歡迎遠端合作。",
+                "人在台灣台北。在德國 RWTH Aachen 讀完模擬科學碩士後回台加入工研院,歡迎遠端交流合作。",
+                "目前以台灣台北為據點,碩士畢業於德國 RWTH Aachen,現在於工研院從事科學機器學習與 LLM 系統開發。"
             ]);
         }
 
