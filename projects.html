@@ -208,29 +208,52 @@
     <section class="container" id="side-projects">
       <h2 data-i18n-zh="個人專案">Side Projects</h2>
       <div class="projects-grid">
-        <!-- PackSmart travel packing PWA -->
-        <div class="project-card" data-category="side-project web-dev ai-ml">
-          <div class="project-image">
-            <i class="fas fa-suitcase-rolling"></i>
-          </div>
-          <div class="project-content">
-            <h3 data-i18n-zh="PackSmart 旅行打包助手">PackSmart — Travel Packing Assistant</h3>
-            <p data-i18n-zh="依目的地、天氣與個人習慣推薦這趟真正要帶的東西，並整理出入境海關、檢疫與航空安檢規定（附官方來源）。有 iOS App 與可離線使用的 PWA，雲端同步，內建 AI 助手 Packmon，支援英文與繁體中文。">Recommends what you really need for each trip based on destination, weather and personal habits, and gathers customs, quarantine and airport-security rules for every border crossing, with official sources. Built as an iOS app and an offline-capable PWA with cloud sync, an AI packing assistant (Packmon), and English / Traditional Chinese support.</p>
-            <div class="project-tags">
-              <span class="tag">PWA</span>
-              <span class="tag">SwiftUI</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Cloudflare Workers</span>
-              <span class="tag">LLM</span>
+        <!-- PackSmart: featured project, full tour at /packsmart/ -->
+        <article class="project-card project-feature" data-category="side-project web-dev ai-ml">
+          <div class="feature-layout">
+            <div class="feature-media">
+              <video controls playsinline preload="none" width="1080" height="1920" poster="packsmart/assets/packsmart-60s-en.jpg" src="packsmart/assets/packsmart-60s-en.mp4" data-lang-media aria-label="PackSmart, one-minute film"></video>
             </div>
-            <div class="project-links">
-              <a href="https://packsmart-app.pwa-deploy.workers.dev/" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="fas fa-external-link-alt"></i> <span data-i18n-zh="開啟網站">Live Demo</span>
-              </a>
+            <div class="project-content">
+              <h3 data-i18n-zh="PackSmart 旅行打包助手">PackSmart — Travel Packing Assistant</h3>
+              <p class="feature-lead" data-i18n-zh="依目的地、天氣與個人習慣，推薦這趟真正要帶的東西；出發前，先看懂每一道通關要注意什麼。給從台灣出發的旅客，有 iOS App 與可離線使用的網頁版。">Recommends what you really need for each trip, and shows what to watch for at every border checkpoint before you leave. Made for travellers departing from Taiwan, as an iOS app and an offline-capable web app.</p>
+              <dl class="feature-list">
+                <div>
+                  <dt data-i18n-zh="每一件都有理由">A list with reasons</dt>
+                  <dd data-i18n-zh="依目的地、天氣、行程安排和個人習慣產生，每件物品都寫出原因。涵蓋 9 個國家與地區、18 座城市。">Built from destination, weather, plans and personal defaults. Each item says why it is there, across 9 countries and regions and 18 cities.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="四道通關關卡">Four checkpoints</dt>
+                  <dd data-i18n-zh="去程出境、入境，回程出境、入境，一關一關看。共 93 條海關、檢疫與航空安檢規定，附官方來源，每季覆核。">Departure, arrival, departure, arrival. 93 customs, quarantine and airport security rules, each with an official source and reviewed quarterly.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="AI 助手 Packmon">Packmon, the AI assistant</dt>
+                  <dd data-i18n-zh="提醒你還缺什麼，並依同一份規定回答能不能帶。按下確認之前，不會更動清單。">Suggests what is missing and answers from the same rules. Nothing joins the list until the traveller confirms.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="離線也能用">Works offline</dt>
+                  <dd data-i18n-zh="清單預設只存在裝置上。要不要同步由你決定，健康類物品需要另外同意。">Lists stay on the device by default. Sync is optional, and health items need separate consent.</dd>
+                </div>
+              </dl>
+              <div class="project-tags">
+                <span class="tag">SwiftUI</span>
+                <span class="tag">PWA</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">Cloudflare Workers</span>
+                <span class="tag">LLM</span>
+              </div>
+              <div class="project-links">
+                <a href="/packsmart/" class="btn btn-primary">
+                  <i class="fas fa-suitcase-rolling"></i> <span data-i18n-zh="看完整介紹">Take the Tour</span>
+                </a>
+                <a href="https://packsmart-app.pwa-deploy.workers.dev/" target="_blank" rel="noopener" class="btn btn-secondary">
+                  <i class="fas fa-external-link-alt"></i> <span data-i18n-zh="開啟網頁版">Live Demo</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Signer: gesture-to-speech avatar -->
         <div class="project-card" data-category="side-project ai-ml web-dev">
@@ -302,6 +325,20 @@
   </div>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // PackSmart film follows the page language (main.js sets <html lang>).
+    (function() {
+      const film = document.querySelector('[data-lang-media]');
+      const update = function() {
+        const base = 'packsmart/assets/packsmart-60s' + (document.documentElement.lang === 'en' ? '-en' : '');
+        if (film.getAttribute('src') === base + '.mp4') return;
+        film.poster = base + '.jpg';
+        film.src = base + '.mp4';
+      };
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      update();
+    })();
+  </script>
   <script>
     // Project filtering functionality
     document.addEventListener('DOMContentLoaded', function() {
