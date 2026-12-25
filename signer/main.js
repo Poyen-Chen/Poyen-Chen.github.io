@@ -1,5 +1,5 @@
 import data from './data.js?v=1';
-import ZH from './zh.js?v=1';
+import ZH from './zh.js?v=2';
 import { pose, drawArm, drawHand, drawBody, drawPerson } from './hand.js?v=1';
 const { gestures, matches } = data;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
@@ -19,7 +19,9 @@ function applyLang() {
   const zh = lang === 'zh', ui = UI[lang]; root.lang = zh ? 'zh-Hant' : 'en'; document.title = ui.title;
   for (const [el, en, text] of texts) el.innerHTML = zh ? text : en;
   const b = $('#lang'); [b.textContent, b.ariaLabel, b.lang] = ui.button;
-  const v = $('video'), base = `assets/signer-60s${zh ? '' : '-en'}`; if (v.getAttribute('src') !== `${base}.mp4`) { v.poster = `${base}.jpg`; v.src = `${base}.mp4`; }
+  const film = $('[data-yt-en]'), id = !zh ? film.dataset.ytEn : film.dataset.ytZh;
+  if (!film.src.includes(id)) { const next = film.cloneNode(); next.title = ui.title; next.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`; film.replaceWith(next); }   // 換掉整個 iframe，才不會多一筆瀏覽紀錄
+  $('#yt').href = `https://youtube.com/shorts/${id}`;
   $('#cases').innerHTML = CASES.map(([id, word]) => { const m = matches[id]; return `<div><h3>${ui.made}<b lang="en">${word}</b></h3><ul class="bars">${m.top.map(([l, d], n) => `<li class="${m.said ? (n ? '' : 'hit') : n < 2 ? 'near' : ''}"><span lang="en">${l}</span><i style="width:${d / .5 * 100}%"></i><span>${d.toFixed(2)}</span></li>`).join('')}</ul><p class="verdict">${m.said ? ui.said(m.said) : ui.unsure}</p></div>`; }).join('');
   redraw?.();
 }

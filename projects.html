@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/main.css?v=6b4897a5">
+  <link rel="stylesheet" href="assets/css/main.css?v=5e50bb65">
 </head>
 
 <body>
@@ -212,7 +212,7 @@
         <article class="project-card project-feature" data-category="side-project web-dev ai-ml">
           <div class="feature-layout">
             <div class="feature-media">
-              <video controls playsinline preload="none" width="1080" height="1920" poster="packsmart/assets/packsmart-60s-en.jpg" src="packsmart/assets/packsmart-60s-en.mp4" data-lang-media="packsmart/assets/packsmart-60s" aria-label="PackSmart, one-minute film"></video>
+              <iframe data-yt-zh="Ci61k_UcKQI" data-yt-en="sGCUfQeSMIA" title="PackSmart, one-minute film" width="1080" height="1920" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <div class="project-content">
               <h3 data-i18n-zh="PackSmart 旅行打包助手">PackSmart — Travel Packing Assistant</h3>
@@ -259,7 +259,7 @@
         <article class="project-card project-feature" data-category="side-project ai-ml web-dev">
           <div class="feature-layout">
             <div class="feature-media feature-media-signer">
-              <video controls playsinline preload="none" width="1080" height="1920" poster="signer/assets/signer-60s-en.jpg" src="signer/assets/signer-60s-en.mp4" data-lang-media="signer/assets/signer-60s" aria-label="Signer, one-minute film"></video>
+              <iframe data-yt-zh="AmtVsL6ilak" data-yt-en="I0WM9lBk4vU" title="Signer, one-minute film" width="1080" height="1920" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <div class="project-content">
               <h3 data-i18n-zh="Signer 手勢發聲 Avatar">Signer — Gestures Spoken by an Avatar</h3>
@@ -352,11 +352,13 @@
     // Films follow the page language (main.js sets <html lang>).
     (function() {
       const update = function() {
-        document.querySelectorAll('[data-lang-media]').forEach(function(film) {
-          const base = film.dataset.langMedia + (document.documentElement.lang === 'en' ? '-en' : '');
-          if (film.getAttribute('src') === base + '.mp4') return;
-          film.poster = base + '.jpg';
-          film.src = base + '.mp4';
+        document.querySelectorAll('[data-yt-en]').forEach(function(film) {
+          const id = document.documentElement.lang === 'en' ? film.dataset.ytEn : film.dataset.ytZh;
+          if (film.src.includes(id)) return;
+          // Replace the frame: changing src would add a history entry.
+          const next = film.cloneNode();
+          next.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1';
+          film.replaceWith(next);
         });
       };
       new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
