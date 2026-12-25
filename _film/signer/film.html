@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Signer 一分鐘直式短片（1080×1920）。直接開啟會播放；加 #render 時由 render.mjs 逐格呼叫 seek(秒)，-en 為英文版。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Signer film</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}html,body{background:#000;overflow:hidden}
+#film{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#1D1747;transform-origin:0 0}
+#film[lang=en]{font-family:"Source Sans 3","Noto Sans TC",sans-serif}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden}section>canvas{position:absolute;inset:0;width:1080px;height:1920px}
+.t{position:absolute;left:80px;width:920px;font-size:128px;line-height:1.16;letter-spacing:-2px;white-space:nowrap}.s{font-size:50px;font-weight:700;letter-spacing:0;line-height:1.45}
+.lav{background:#DAD5FB}.pale{background:#F4F1FC}.ink{background:#1D1747;color:#fff}.vio{background:#4B3BC4;color:#fff}
+.hill{position:absolute;left:-400px;width:1880px;height:1880px;border-radius:50%;background:#BFB6F6;top:1330px}
+.b{position:absolute;background:#fff;color:#1D1747;font-size:64px;line-height:1.25;padding:32px 48px;border-radius:52px 52px 52px 12px;font-family:"Source Sans 3",sans-serif}
+.me{border-radius:52px 52px 12px 52px;background:#6A5AE0;color:#fff;min-height:144px}
+.win{position:absolute;left:60px;width:960px;height:714px;border-radius:56px;overflow:hidden}.win img{width:100%;height:100%;object-fit:cover}
+.w{position:absolute;left:0;width:1080px;text-align:center;font-size:170px;letter-spacing:-5px;font-family:"Source Sans 3",sans-serif}
+.n{position:absolute;left:80px;font-size:300px;line-height:1;letter-spacing:-12px;color:#4B3BC4;font-family:"Source Sans 3",sans-serif}
+.box{position:absolute;left:80px;width:920px;height:720px;border:8px solid #6F64BE;border-radius:56px;overflow:hidden}
+.pill{position:absolute;font-size:46px;padding:20px 48px;border-radius:60px;background:#4B3BC4;color:#fff;white-space:nowrap}
+</style></head><body><div id="film"></div><script type="module" src="film.js"></script></body></html>
