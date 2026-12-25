@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signer: your gesture is your voice</title>
+<meta name="description" content="Signer lets people who can hear but cannot speak record their own gestures and have an avatar say the sentence aloud. Recognition stays in the browser.">
+<meta name="theme-color" content="#DAD5FB">
+<meta property="og:title" content="Signer: your gesture is your voice">
+<meta property="og:description" content="Record a gesture three times, type the sentence, and an avatar says it for you.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="32" height="32">Signer</a>
+  <a class="back" href="/projects.html#side-projects">Portfolio</a>
+  <nav aria-label="Sections"><a href="#how">How it feels</a><a href="#try">Gestures</a><a href="#inside">Inside</a><a href="#film">Film</a></nav>
+  <button class="lang" id="lang" type="button" lang="zh-Hant" aria-label="切換成繁體中文">繁中</button>
+  <a class="btn small" href="#film">Watch the film</a>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-label="Signer"><div class="stage">
+  <canvas id="hero" role="img" aria-label="Twenty-one points gather into a hand that makes the recorded gesture for “Hello”"></canvas>
+  <div class="intro"><h1>Your gesture<br>is your voice.</h1><p>For people who can hear but cannot speak. Record your own gesture, and an avatar says the sentence for you.</p><p class="cta"><a class="btn" href="#film">Watch the one-minute film</a><a class="link" href="https://youtu.be/I5ZKS3Lbicg">See the real demo</a></p></div>
+  <figure class="window say" id="say" aria-hidden="true"><img src="assets/avatar-speaking.webp" alt="" width="796" height="592"><figcaption lang="en">Hello.</figcaption></figure>
+</div></section>
+
+<section class="story"><p><span>You understand</span> <span>every word.</span><br><span>You just can’t</span> <span>say it back.</span><br><span>So you type,</span> <span>and they watch the screen</span> <span>instead of you.</span></p><p class="answer"><span>Signer gives the sentence</span> <span>a voice and a face.</span></p></section>
+
+<section class="tour" id="how">
+  <div class="sticky panel" aria-hidden="true">
+    <div class="scr teach"><canvas data-g="Hello" data-takes></canvas><p lang="en">Hello</p></div>
+    <div class="scr"><canvas data-g="Hello"></canvas></div>
+    <div class="scr window"><img src="assets/avatar-speaking.webp" alt=""><b lang="en">Hello.</b></div>
+    <div class="scr window"><img src="assets/avatar-thinking.webp" alt=""><b lang="en">Sorry, I didn’t catch that. Let me try again.</b></div>
+  </div>
+  <div class="steps">
+    <article><h2>Teach it<br>your way.</h2><p>Type a sentence and make any gesture you like, three times. It takes about thirty seconds, and there is no sign language to learn.</p><div class="panel inline"><div class="scr teach"><canvas data-g="Hello" data-takes></canvas><p lang="en">Hello</p></div></div></article>
+    <article><h2>Make it again.</h2><p>Signer follows 21 points on each hand and where the hand sits relative to your shoulders. Stand closer or farther away and it is still the same gesture.</p><div class="panel inline"><div class="scr"><canvas data-g="Hello"></canvas></div></div></article>
+    <article><h2>Someone<br>says it.</h2><p>The avatar speaks the sentence with a matching expression and body movement. The other person looks at a face, not at a phone.</p><div class="panel inline"><div class="scr window"><img src="assets/avatar-speaking.webp" alt="The avatar smiling as it speaks" loading="lazy"><b lang="en">Hello.</b></div></div></article>
+    <article><h2>Not sure?<br>It asks again.</h2><p>A wrong word would be spoken in your name, so Signer doesn’t guess. When a gesture isn’t clear, the avatar politely asks for another try.</p><div class="panel inline"><div class="scr window"><img src="assets/avatar-thinking.webp" alt="The avatar tilting its head, finger raised" loading="lazy"><b lang="en">Sorry, I didn’t catch that. Let me try again.</b></div></div></article>
+  </div>
+</section>
+
+<section class="try" id="try"><div class="wrap">
+  <h2>These are real recordings.</h2>
+  <p class="lead">Ten of the gestures the author taught Signer, drawn from the saved data. Yours can look completely different.</p>
+  <div class="chips" role="group" aria-label="Choose a gesture" id="chips"></div>
+  <div class="board"><canvas id="play" role="img" aria-label="Recorded gesture"></canvas><p id="word" lang="en" aria-live="polite"></p></div>
+</div></section>
+
+<section class="match"><div class="wrap">
+  <h2>It only has to know you.</h2>
+  <p class="lead">Signer compares a gesture with your own recordings and picks the closest. Here are two real comparisons. A shorter bar means a closer match.</p>
+  <div class="cases" id="cases"></div>
+  <p class="fine">Distinct gestures work best. In the author’s recordings, “four” and “five” were mistaken for each other, so give important sentences very different movements.</p>
+</div></section>
+
+<section class="gates" id="inside"><div class="pin">
+  <div class="ghead"><h2>Only the sentence leaves.</h2><p>Everything before the last step runs in your browser.</p></div>
+  <div class="route" aria-hidden="true"><i id="dot"></i></div>
+  <div class="track" id="track" tabindex="0" role="group" aria-label="How Signer works">
+    <article class="gate"><h3>See</h3><p>MediaPipe finds 33 points on the body and 21 on each hand. The picture itself is never uploaded.</p></article>
+    <article class="gate"><h3>Measure</h3><p>Each frame becomes 128 numbers relative to your body, so distance from the camera and body size cancel out.</p></article>
+    <article class="gate"><h3>Cut</h3><p>It measures how still you are first, then marks where a movement starts and stops. New light or a new camera is fine.</p></article>
+    <article class="gate"><h3>Compare</h3><p>Dynamic time warping lines the movement up with your recordings, even when you go faster or slower. There is no model to train.</p></article>
+    <article class="gate out"><h3>Speak</h3><p>The finished sentence goes to the Perxona avatar, which adds the voice, the expression and a movement that fits the meaning.</p></article>
+  </div>
+</div></section>
+
+<section class="moves"><div class="wrap">
+  <h2>The body means it too.</h2>
+  <p class="lead">Signer looks up the meaning of the sentence and chooses a movement to go with it.</p>
+  <dl>
+    <div><dt lang="en">Hi there</dt><dd>Raises an arm to greet</dd></div>
+    <div><dt lang="en">Thank you.</dt><dd>Raises the right arm and holds it</dd></div>
+    <div><dt lang="en">Sorry</dt><dd>Makes a formal bow</dd></div>
+    <div><dt lang="en">What is your name?</dt><dd>Points up with the right arm</dd></div>
+  </dl>
+</div></section>
+
+<section class="trust"><div class="wrap">
+  <h2>Small to teach. Private by design.</h2>
+  <div class="facts"><div><b data-to="3">3</b><span>recordings per gesture</span></div><div><b data-to="30">30</b><span>seconds, roughly</span></div><div><b data-to="42">42</b><span>points on two hands</span></div><div><b>0</b><span>videos uploaded</span></div></div>
+  <div class="vows">
+    <p><b>Not sign language.</b>Sign language belongs to the Deaf community. Signer is for personal gestures, so there is no new language to learn.</p>
+    <p><b>Accurate for you, not for everyone.</b>Tested across different people, only about 42% of matches were right. Each person needs to record their own.</p>
+    <p><b>Your recordings are yours.</b>They are saved in the browser. Export a copy to keep them or move to another device.</p>
+    <p><b>Still a prototype.</b>It was built for the Perxona Taipei Hackathon 2026 and is not a medical device.</p>
+  </div>
+</div></section>
+
+<section class="film" id="film"><div class="wrap two">
+  <div><h2>Signer<br>in one minute.</h2><p class="lead">From the word you can’t say to the moment someone hears it. With music, no narration.</p><p><a class="link" href="https://youtu.be/I5ZKS3Lbicg">Watch the real demo on YouTube</a></p></div>
+  <video controls playsinline preload="none" poster="assets/signer-60s-en.jpg" src="assets/signer-60s-en.mp4" width="1080" height="1920" aria-label="Signer, one-minute film"></video>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details open><summary>Who is it for?</summary><p>People who hear and understand but cannot speak, for example after a laryngectomy or with ALS, cerebral palsy or severe dysarthria.</p></details>
+  <details><summary>What do I need?</summary><p>Chrome and a webcam. The avatar also needs an internet connection, and its first load can take up to a minute.</p></details>
+  <details><summary>Does it work without the avatar?</summary><p>Recording and recognition run on your own device. The voice and the face come from the Perxona service.</p></details>
+  <details><summary>Can I use the code?</summary><p>Yes. Signer’s own code is open source under the MIT licence. The Perxona Connect Kit it builds on is Apache 2.0.</p></details>
+</div></section>
+
+<section class="end"><canvas data-g="I love you" role="img" aria-label="The recorded gesture for “I love you”"></canvas><h2>Say it your way.</h2><p class="cta"><a class="btn" href="https://poyen-chen.github.io/Signer_Avatar/">Open Signer</a><a class="link" href="https://github.com/Poyen-Chen/Signer_Avatar">View the code</a></p></section>
+</main>
+<footer><div class="wrap"><p>Signer by Po-Yen Chen. Avatar images are from the Perxona avatar by XRSPACE, as shown in the hackathon demo.</p><p><a href="#top">Back to top</a></p></div></footer>
+<script type="module" src="main.js?v=1"></script>
+</body>
+</html>

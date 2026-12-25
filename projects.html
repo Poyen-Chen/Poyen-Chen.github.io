@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=6b4897a5">
 </head>
 
 <body>
@@ -212,7 +212,7 @@
         <article class="project-card project-feature" data-category="side-project web-dev ai-ml">
           <div class="feature-layout">
             <div class="feature-media">
-              <video controls playsinline preload="none" width="1080" height="1920" poster="packsmart/assets/packsmart-60s-en.jpg" src="packsmart/assets/packsmart-60s-en.mp4" data-lang-media aria-label="PackSmart, one-minute film"></video>
+              <video controls playsinline preload="none" width="1080" height="1920" poster="packsmart/assets/packsmart-60s-en.jpg" src="packsmart/assets/packsmart-60s-en.mp4" data-lang-media="packsmart/assets/packsmart-60s" aria-label="PackSmart, one-minute film"></video>
             </div>
             <div class="project-content">
               <h3 data-i18n-zh="PackSmart 旅行打包助手">PackSmart — Travel Packing Assistant</h3>
@@ -255,31 +255,54 @@
           </div>
         </article>
 
-        <!-- Signer: gesture-to-speech avatar -->
-        <div class="project-card" data-category="side-project ai-ml web-dev">
-          <div class="project-image">
-            <i class="fas fa-hands"></i>
-          </div>
-          <div class="project-content">
-            <h3 data-i18n-zh="Signer 手勢發聲 Avatar">Signer — Gestures Spoken by an Avatar</h3>
-            <p data-i18n-zh="為聽得見但無法說話的人（喉切除、漸凍症、腦性麻痺）設計：錄三次自己的手勢並輸入對應句子，之後做出手勢，Perxona 虛擬人就會帶著表情與動作把句子說出來。辨識完全在瀏覽器內執行，影像不離開裝置，也不需要訓練資料。Perxona Taipei Hackathon 2026 作品。">A voice with a face for people who can hear but cannot speak (after a laryngectomy, with ALS or cerebral palsy). Record a gesture three times and type the sentence it should say; make the gesture again and a Perxona avatar speaks it aloud with a matching face and body. Recognition runs entirely in the browser, so no video leaves the device and no training data is needed. Built for the Perxona Taipei Hackathon 2026.</p>
-            <div class="project-tags">
-              <span class="tag">MediaPipe</span>
-              <span class="tag">DTW</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">3D Avatar</span>
-              <span class="tag" data-i18n-zh="黑客松">Hackathon</span>
+        <!-- Signer: featured project, full tour at /signer/ -->
+        <article class="project-card project-feature" data-category="side-project ai-ml web-dev">
+          <div class="feature-layout">
+            <div class="feature-media feature-media-signer">
+              <video controls playsinline preload="none" width="1080" height="1920" poster="signer/assets/signer-60s-en.jpg" src="signer/assets/signer-60s-en.mp4" data-lang-media="signer/assets/signer-60s" aria-label="Signer, one-minute film"></video>
             </div>
-            <div class="project-links">
-              <a href="https://poyen-chen.github.io/Signer_Avatar/" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="fas fa-external-link-alt"></i> <span data-i18n-zh="開啟網站">Live Demo</span>
-              </a>
-              <a href="https://github.com/Poyen-Chen/Signer_Avatar" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="fab fa-github"></i> <span data-i18n-zh="查看專案">View Project</span>
-              </a>
+            <div class="project-content">
+              <h3 data-i18n-zh="Signer 手勢發聲 Avatar">Signer — Gestures Spoken by an Avatar</h3>
+              <p class="feature-lead" data-i18n-zh="給聽得見、但無法說話的人（喉切除、漸凍症、腦性麻痺）。錄下自己的手勢，之後虛擬人就替你把話說出來。Perxona Taipei Hackathon 2026 作品。">For people who can hear but cannot speak, after a laryngectomy or with ALS or cerebral palsy. Record your own gesture, and an avatar says the sentence for you. Built for the Perxona Taipei Hackathon 2026.</p>
+              <dl class="feature-list">
+                <div>
+                  <dt data-i18n-zh="自己的手勢">Your own gestures</dt>
+                  <dd data-i18n-zh="比一個喜歡的手勢，錄三次，再輸入句子。大約三十秒，不必先學手語。">Record any gesture three times and type its sentence. About thirty seconds, with no sign language to learn.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="有聲音，也有表情">A voice with a face</dt>
+                  <dd data-i18n-zh="Perxona 虛擬人說出句子，表情和動作也跟著配合，對方看著的是一張臉，不是手機。">A Perxona avatar speaks the sentence with a matching expression and movement, so people look at a face, not a phone.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="不需要訓練資料">No training data</dt>
+                  <dd data-i18n-zh="用動態時間校正（DTW）和使用者自己的錄影比對；不確定時，會請你再比一次。">Dynamic time warping compares each gesture with the user’s own recordings. When unsure, it asks again.</dd>
+                </div>
+                <div>
+                  <dt data-i18n-zh="留在裝置上">Stays on the device</dt>
+                  <dd data-i18n-zh="MediaPipe 和比對都在瀏覽器裡執行，只有完成的句子會送到虛擬人服務。">MediaPipe and the matching run in the browser. Only the finished sentence goes to the avatar service.</dd>
+                </div>
+              </dl>
+              <div class="project-tags">
+                <span class="tag">MediaPipe</span>
+                <span class="tag">DTW</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">3D Avatar</span>
+                <span class="tag" data-i18n-zh="黑客松">Hackathon</span>
+              </div>
+              <div class="project-links">
+                <a href="/signer/" class="btn btn-primary">
+                  <i class="fas fa-hands"></i> <span data-i18n-zh="看完整介紹">Take the Tour</span>
+                </a>
+                <a href="https://poyen-chen.github.io/Signer_Avatar/" target="_blank" rel="noopener" class="btn btn-secondary">
+                  <i class="fas fa-external-link-alt"></i> <span data-i18n-zh="開啟網站">Live Demo</span>
+                </a>
+                <a href="https://github.com/Poyen-Chen/Signer_Avatar" target="_blank" rel="noopener" class="btn btn-secondary">
+                  <i class="fab fa-github"></i> <span data-i18n-zh="查看專案">View Project</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   </main>
@@ -326,14 +349,15 @@
 
   <script src="assets/js/main.js"></script>
   <script>
-    // PackSmart film follows the page language (main.js sets <html lang>).
+    // Films follow the page language (main.js sets <html lang>).
     (function() {
-      const film = document.querySelector('[data-lang-media]');
       const update = function() {
-        const base = 'packsmart/assets/packsmart-60s' + (document.documentElement.lang === 'en' ? '-en' : '');
-        if (film.getAttribute('src') === base + '.mp4') return;
-        film.poster = base + '.jpg';
-        film.src = base + '.mp4';
+        document.querySelectorAll('[data-lang-media]').forEach(function(film) {
+          const base = film.dataset.langMedia + (document.documentElement.lang === 'en' ? '-en' : '');
+          if (film.getAttribute('src') === base + '.mp4') return;
+          film.poster = base + '.jpg';
+          film.src = base + '.mp4';
+        });
       };
       new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
       update();

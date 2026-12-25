@@ -1530,11 +1530,12 @@ section.container { margin-bottom: 1.5rem; }
 }
 
 /* =========================================================================
-   Featured project (PackSmart): film beside the write-up, full grid width
+   Featured projects (PackSmart, Signer): film beside the write-up, full grid width
    ========================================================================= */
 .project-feature { grid-column: 1 / -1; }
 .feature-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; }
 .feature-media { align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #BDE8D9; }
+.feature-media-signer { background: #DAD5FB; }
 .feature-media video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); background: #10313A; }
 .project-feature .project-content { padding: 2rem; }
 .project-feature .project-content h3 { font-size: 1.5rem; line-height: 1.3; }
@@ -1545,7 +1546,8 @@ section.container { margin-bottom: 1.5rem; }
 
 @media (max-width: 768px) {
   .feature-layout { grid-template-columns: minmax(0, 1fr); }
-  .feature-media video { width: min(240px, 100%); }
+  .feature-media-signer { background: #DAD5FB; }
+.feature-media video { width: min(240px, 100%); }
   .project-feature .project-content { padding: 1.25rem; }
   .project-feature .project-content h3 { font-size: 1.25rem; }
   .feature-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
