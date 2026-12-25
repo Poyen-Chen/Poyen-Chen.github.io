@@ -30,7 +30,7 @@ export default {
 '<b>登入不等於上傳。</b>要不要同步，會另外問你一次。': '<b>Signing in doesn’t upload anything.</b>Sync is a separate question.',
 '<b>藥品再多問一次。</b>健康類物品需要單獨同意，才會同步到雲端。': '<b>Medicines get their own question.</b>Health items sync only with separate consent.',
 '<b>不看你的位置。</b>天氣只查目的地城市，不讀取裝置定位。': '<b>No location tracking.</b>Weather is looked up for your destination city, never your device’s location.',
-'一分鐘，<br>看完 PackSmart。': 'PackSmart<br>in one minute.', '從攤開的行李箱，到準備出發。影片有配樂，沒有旁白。': 'From an open suitcase to ready to go. With music, no narration.', '直接開啟影片檔': 'Open the video file',
+'一分鐘，<br>看完 PackSmart。': 'PackSmart<br>in one minute.', '從攤開的行李箱，到準備出發。影片有配樂，沒有旁白。': 'From an open suitcase to ready to go. With music, no narration.', '在 YouTube 觀看': 'Watch on YouTube',
 '常見問題': 'Questions', '要付費嗎？': 'Does it cost anything?', '網頁版目前免費使用，不需要註冊就能建立行程和打包。': 'The web app is currently free. You can create trips and pack without signing up.',
 '可以從台灣以外的地方出發嗎？': 'Can I depart from somewhere other than Taiwan?', '目前只整理了從台灣出發的規定。目的地包含日本、韓國、香港、中國大陸、越南、泰國、新加坡、馬來西亞和美國，共 18 座城市。': 'For now the rules only cover trips departing from Taiwan. Destinations are Japan, South Korea, Hong Kong, mainland China, Vietnam, Thailand, Singapore, Malaysia and the United States, 18 cities in all.',
 '查到「沒有列出限制」，就一定能帶嗎？': 'If it says “None listed”, can I definitely bring it?', '不一定，只代表 PackSmart 的資料裡沒有這一項。航空公司可能另有要求，出發前請以官方公告為準。': 'Not necessarily. It only means PackSmart has no rule for that item. Airlines may have their own requirements, so confirm with the official source before you leave.',

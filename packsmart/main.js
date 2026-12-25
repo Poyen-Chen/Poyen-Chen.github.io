@@ -1,5 +1,5 @@
 import all from './data.js';
-import EN from './en.js';
+import EN from './en.js?v=2';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const motion = document.documentElement.classList.contains('motion');
@@ -21,7 +21,7 @@ const UI = {
     facts: ['countries and regions', 'cities', 'items', 'rules'], title: 'PackSmart: a packing list for this trip', button: ['繁中', '切換成繁體中文', 'zh-Hant'] },
 };
 const texts = $$('body *').filter(el => EN[el.innerHTML.trim()]).map(el => [el, el.innerHTML, EN[el.innerHTML.trim()]]);
-const media = $$('img[src*="screen-"], video source, video, .film a').map(el => { const k = el.hasAttribute('href') ? 'href' : el.hasAttribute('src') ? 'src' : 'poster'; return [el, k, el.getAttribute(k)]; });
+const media = $$('img[src*="screen-"]').map(el => [el, 'src', el.getAttribute('src')]);
 const ALT = ['Packmon, a small mint-green slime sitting in a suitcase', 'Creating a trip: choose from nine countries and regions, then the dates', 'Packing: five of seventeen items are in the suitcase', 'The packing screen in dark mode', 'Travel map: Tokyo twice, Seoul and Da Nang once each', 'Chat with Packmon: suggests a light jacket, hand warmers and folding hangers, and lists the power bank rules', 'The packing screen on the web', 'My trips on iPhone'];
 const alts = $$('#mon, img[alt*="畫面"], img[alt^="足跡地圖"], img[alt^="深色模式"]').map((el, n) => [el, el.alt, ALT[n]]);
 
@@ -46,8 +46,11 @@ function showCheck(n) {
 function applyLang() {
   data = all[lang]; ui = UI[lang]; const en = lang === 'en';
   root.lang = en ? 'en' : 'zh-Hant'; document.title = ui.title;
+  const film = $('[data-yt-en]'), id = en ? film.dataset.ytEn : film.dataset.ytZh;
+  if (!film.src.includes(id)) { const next = film.cloneNode(); next.title = ui.title; next.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`; film.replaceWith(next); }   // 換掉整個 iframe，才不會多一筆瀏覽紀錄
+  $('#yt').href = `https://youtube.com/shorts/${id}`;
   for (const [el, zh, text] of texts) el.innerHTML = en ? text : zh;
-  for (const [el, key, zh] of media) { const next = en ? zh.replace(/(\.\w+)$/, '-en$1') : zh; if (el.getAttribute(key) !== next) { el.setAttribute(key, next); if (el.tagName === 'SOURCE') el.parentElement.load(); } }
+  for (const [el, key, zh] of media) { const next = en ? zh.replace(/(\.\w+)$/, '-en$1') : zh; if (el.getAttribute(key) !== next) el.setAttribute(key, next); }
   for (const [el, zh, text] of alts) el.alt = en ? text : zh;
   const b = $('#lang'); [b.textContent, b.ariaLabel, b.lang] = ui.button;
   $('#tabs').innerHTML = data.scenes.map(s => `<button type="button">${esc(s.title)}<small>${esc(s.note)}</small></button>`).join('');
