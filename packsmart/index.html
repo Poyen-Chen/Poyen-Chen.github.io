@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-default="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackSmart: a packing list for this trip</title>
+<meta name="claude:search" content="PackSmart 旅行打包 App 的產品介紹網站。往下捲動時物品會飛進行李箱，並逐段介紹打包清單、通關四關卡、能不能帶查詢、Packmon AI 助手與支援平台，附一分鐘短片。薄荷綠與米色的大版面。">
+<meta name="description" content="A packing list built from your destination, the weather and your habits, plus the customs, quarantine and airport security rules for each checkpoint.">
+<meta name="theme-color" content="#BDE8D9">
+<meta property="og:title" content="PackSmart: a packing list for this trip">
+<meta property="og:description" content="Packing lists and border rules for travellers departing from Taiwan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/packmon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/packmon.webp" alt="" width="34" height="32">PackSmart</a>
+  <a class="back" href="/projects.html#side-projects">作品集</a>
+  <nav aria-label="頁面段落"><a href="#pack">打包</a><a href="#gates">通關</a><a href="#check">能不能帶</a><a href="#ai">Packmon</a><a href="#film">影片</a></nav>
+  <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  <a class="btn small" href="https://packsmart-app.pwa-deploy.workers.dev">開啟網頁版</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="PackSmart">
+  <div class="stage">
+    <div class="intro">
+      <h1>這趟要帶的，<br>都想好了。</h1>
+      <p>依目的地、天氣和你的習慣，推薦真正要帶的東西。</p>
+      <p class="cta"><a class="btn" href="https://packsmart-app.pwa-deploy.workers.dev">免費開始打包</a><a class="link" href="#film">看一分鐘影片</a></p>
+    </div>
+    <div class="done" aria-hidden="true"><b>十二件，剛剛好。</b></div>
+    <div class="bag" aria-hidden="true">
+      <div class="handle"></div>
+      <div class="lid"><span>還有 3 天出發</span><strong><i id="count">0</i> / 12</strong></div>
+      <div class="tray" id="tray"></div>
+    </div>
+    <img class="mon" id="mon" src="assets/packmon.webp" alt="Packmon，坐在行李箱裡的薄荷綠小史萊姆" width="730" height="703">
+    <div id="items" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <p><span>出國前一晚，</span><span>行李箱攤在地上。</span><br><span>那邊冷不冷？</span><span>插頭要不要轉接？</span><br><span>牛肉乾，</span><span>到底能不能帶？</span></p>
+  <p class="answer"><span>這些，</span><span>PackSmart 先替你想過。</span></p>
+</section>
+
+<section class="tour" id="pack">
+  <div class="phone sticky" aria-hidden="true"><div class="glass" id="glass">
+    <img src="assets/screen-create.webp" alt=""><img src="assets/screen-packing.webp" alt=""><img src="assets/screen-dark.webp" alt=""><img src="assets/screen-history.webp" alt="">
+  </div></div>
+  <div class="steps">
+    <article><h2>說你要去哪。<br>剩下的交給它。</h2><p>選國家、城市和日期，再勾這趟的安排：賞雪、玩水、商務、自駕。確認清單前，就先看到當地天氣；超出預報範圍時改用季節參考，兩者分開標示。</p>
+      <div class="phone inline"><div class="glass"><img src="assets/screen-create.webp" alt="建立行程畫面：選擇九個國家與地區、出發與回程日期" loading="lazy"></div></div></article>
+    <article><h2>勾一件，<br>行李箱就多一件。</h2><p>打包好的東西會照順序放進打開的行李箱，箱蓋上寫著還有幾天出發、裝了幾件。61 種物品都有自己的插圖，一眼就認得。</p>
+      <div class="phone inline"><div class="glass"><img src="assets/screen-packing.webp" alt="打包畫面：行李箱裡已放入五件物品，共十七件" loading="lazy"></div></div></article>
+    <article><h2>半夜打包，<br>也不刺眼。</h2><p>淺色是米色紙感，深色是溫暖的咖啡色。沒有網路也能用，清單存在你的裝置上，飛機上照樣能勾。</p>
+      <div class="phone inline"><div class="glass"><img src="assets/screen-dark.webp" alt="深色模式的打包畫面" loading="lazy"></div></div></article>
+    <article><h2>走過的城市，<br>都留在地圖上。</h2><p>完成的行程會釘在足跡地圖。去過兩次的地方，圖釘上就寫著 2。不讀取你的定位，只用行程裡的城市。</p>
+      <div class="phone inline"><div class="glass"><img src="assets/screen-history.webp" alt="足跡地圖：東京兩次、首爾與峴港各一次" loading="lazy"></div></div></article>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>每一件，都說得出理由。</h2>
+    <p class="lead">換個目的地，清單就跟著變。下面三份是 App 的推薦引擎實際算出來的。</p>
+    <div class="tabs" role="group" aria-label="選擇行程" id="tabs"></div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <ul class="goods" id="goods"></ul>
+  </div>
+</section>
+
+<section class="gates" id="gates">
+  <div class="pin">
+    <div class="ghead"><h2>四道關卡，一關一關看。</h2><p>每一關只顯示這一關要做的事。以台灣往返日本為例：</p></div>
+    <div class="route" aria-hidden="true"><i id="plane"><svg viewBox="0 0 48 48"><path d="M45 24c0-2.2-2.600-3.6-5.500-3.6H29L18.500 4H13l5.500 16.400H9.500L6 15.500H2.500L5 24 2.500 32.500H6l3.500-4.900h9L13 44h5.500L29 27.600h10.500c2.900 0 5.500-1.400 5.500-3.6z"/></svg></i></div>
+    <div class="track" id="track" tabindex="0" role="group" aria-label="四道關卡"></div>
+  </div>
+</section>
+
+<section class="check" id="check">
+  <div class="wrap">
+    <h2>這個，能不能帶？</h2>
+    <p class="lead">不用建立行程也能查。點一樣東西，看台灣往返日本的去程和回程。</p>
+    <div class="chips" role="group" aria-label="選擇物品" id="chips"></div>
+    <ol class="legs" id="legs" aria-live="polite"></ol>
+    <p class="fine">規定最後查證日期 2026 年 11 月 14 日，每季覆核一次。法規可能變動，出發前請以官方公告為準。</p>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <div class="wrap two">
+    <div>
+      <h2>問 Packmon。<br>你點頭，它才動手。</h2>
+      <p class="lead">「東京五天還缺什麼？」登入並同意後，Packmon 會看這趟的天氣和清單，提出建議，也會查出規定。</p>
+      <dl>
+        <div><dt>只提議</dt><dd>要加哪幾件由你勾選，按下確認才會進清單。</dd></div>
+        <div><dt>有根據</dt><dd>能不能帶的答案來自同一份官方規定，附上來源。</dd></div>
+        <div><dt>有界線</dt><dd>健康類物品和你的 Email 不會送給 AI。</dd></div>
+      </dl>
+    </div>
+    <div class="phone drift"><div class="glass"><img src="assets/screen-chat.webp" alt="Packmon 對話畫面：建議薄外套、暖暖包與折疊衣架，並列出行動電源規定" loading="lazy"></div></div>
+  </div>
+  <p class="fine wrap">畫面為示範對話。</p>
+</section>
+
+<section class="where" id="platforms">
+  <div class="wrap">
+    <h2>手機勾一半，電腦接著勾。</h2>
+    <p class="lead">登入後可以選擇開啟同步，同一趟行程在不同裝置上接著打包。</p>
+    <div class="devices">
+      <div class="window" id="window"><div class="bar"><i></i><i></i><i></i></div><img src="assets/screen-desktop.webp" alt="網頁版的打包畫面" width="1440" height="1000" loading="lazy"></div>
+      <div class="phone"><div class="glass"><img src="assets/screen-home.webp" alt="iPhone 上的我的行程畫面" loading="lazy"></div></div>
+    </div>
+    <ul class="plat">
+      <li><b>網頁版</b><span>現在就能用。Chrome 或 Edge 可以安裝成 App，離線也能開。</span><a class="link" href="https://packsmart-app.pwa-deploy.workers.dev">開啟網頁版</a></li>
+      <li><b translate="no">iPhone</b><span>iOS 17 以上，附主畫面小工具。尚未在 App Store 上架。</span></li>
+      <li><b>Mac 與 Windows</b><span>桌面版 1.0，目前只提供給受邀的測試者。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <h2>你的行程，先留在你這裡。</h2>
+    <div class="facts" id="facts"></div>
+    <div class="vows">
+      <p><b>不登入也能完整打包。</b>沒有開啟同步時，資料只存在你的裝置上。</p>
+      <p><b>登入不等於上傳。</b>要不要同步，會另外問你一次。</p>
+      <p><b>藥品再多問一次。</b>健康類物品需要單獨同意，才會同步到雲端。</p>
+      <p><b>不看你的位置。</b>天氣只查目的地城市，不讀取裝置定位。</p>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="wrap two">
+    <div><h2>一分鐘，<br>看完 PackSmart。</h2><p class="lead">從攤開的行李箱，到準備出發。影片有配樂，沒有旁白。</p><p><a class="link" href="assets/packsmart-60s.mp4">直接開啟影片檔</a></p></div>
+    <video controls playsinline preload="metadata" poster="assets/packsmart-60s.jpg" width="1080" height="1920" aria-label="PackSmart 一分鐘介紹影片"><source src="assets/packsmart-60s.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <details open><summary>要付費嗎？</summary><p>網頁版目前免費使用，不需要註冊就能建立行程和打包。</p></details>
+    <details><summary>可以從台灣以外的地方出發嗎？</summary><p>目前只整理了從台灣出發的規定。目的地包含日本、韓國、香港、中國大陸、越南、泰國、新加坡、馬來西亞和美國，共 18 座城市。</p></details>
+    <details><summary>查到「沒有列出限制」，就一定能帶嗎？</summary><p>不一定，只代表 PackSmart 的資料裡沒有這一項。航空公司可能另有要求，出發前請以官方公告為準。</p></details>
+    <details><summary>有英文介面嗎？</summary><p>有。介面和規定都有繁體中文與英文。</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <img src="assets/packmon.webp" alt="" width="730" height="703" loading="lazy">
+  <h2>下一趟，從打包開始。</h2>
+  <p><a class="btn" href="https://packsmart-app.pwa-deploy.workers.dev">免費開始打包</a></p>
+</section>
+</main>
+<footer><div class="wrap"><p>PackSmart 是給從台灣出發旅客的打包工具。規定整理自各國海關、檢疫與民航機關的公告，僅供行前參考。天氣資料來自 <a href="https://open-meteo.com/">Open-Meteo</a>。</p><p><a href="#top">回到最上面</a></p></div></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1528,3 +1528,25 @@ section.container { margin-bottom: 1.5rem; }
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
+
+/* =========================================================================
+   Featured project (PackSmart): film beside the write-up, full grid width
+   ========================================================================= */
+.project-feature { grid-column: 1 / -1; }
+.feature-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; }
+.feature-media { align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: #BDE8D9; }
+.feature-media video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); background: #10313A; }
+.project-feature .project-content { padding: 2rem; }
+.project-feature .project-content h3 { font-size: 1.5rem; line-height: 1.3; }
+.project-feature .feature-lead { font-size: 1rem; }
+.feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin: 1.25rem 0; }
+.feature-list dt { font-weight: 600; color: var(--text); }
+.feature-list dd { margin-top: .25rem; font-size: .875rem; line-height: 1.6; color: var(--text-muted); }
+
+@media (max-width: 768px) {
+  .feature-layout { grid-template-columns: minmax(0, 1fr); }
+  .feature-media video { width: min(240px, 100%); }
+  .project-feature .project-content { padding: 1.25rem; }
+  .project-feature .project-content h3 { font-size: 1.25rem; }
+  .feature-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
